@@ -36,7 +36,7 @@ All datasets are read directly from the instructor's GitHub repository.
 
 The `ISO_A3` key produces fewer matches because some map features use different or unavailable ISO codes. `ISO_A3_EH` improves matching, while recoding Kosovo from `-99` to `XKX` recovers one additional map unit. Other unmatched features include territories and disputed areas absent from the corresponding dataset, while some World Bank economies have no separate map unit. Missing values do not mean zero remittances.
 
-**Figure:** `figures/q1_remittances_2023_equal_earth.svg`
+![Question 1: Remittances in 2023](figures/q1_remittances_2023_equal_earth.svg)
 
 ## Question 2: Map Projection Comparison
 
@@ -53,7 +53,7 @@ The `ISO_A3` key produces fewer matches because some map features use different 
 
 Equal Earth is more suitable for a world choropleth because it preserves relative area more accurately. Africa represents 22.2% of mapped land area in Equal Earth, compared with 10.2% in Web Mercator. Europe appears much larger in Web Mercator (31.1%) than in Equal Earth (17.1%). This distortion can mislead viewers about regional size. Equal Earth provides a more balanced representation for comparing global remittance patterns.
 
-**Figure:** `figures/q2_projection_comparison.svg`
+![Question 2: Projection Comparison](figures/q2_projection_comparison.svg)
 
 ## Question 3: Change in Remittances, 2013–2023
 
@@ -68,7 +68,7 @@ Equal Earth is more suitable for a world choropleth because it preserves relativ
 
 Zero is the appropriate midpoint because it separates countries where remittances as a percentage of GDP increased from those where they decreased. Equal lengths on both sides of zero ensure that increases and decreases of the same magnitude receive equal visual emphasis. Unequal scales could exaggerate one direction of change and make comparisons misleading.
 
-**Figure:** `figures/q3_remittances_change_2013_2023.svg`
+![Question 3: Remittances Change](figures/q3_remittances_change_2013_2023.svg)
 
 ## Bonus: Dorling Cartogram
 
@@ -83,7 +83,7 @@ Zero is the appropriate midpoint because it separates countries where remittance
 
 The choropleth gives countries visual prominence according to their land area, which can make smaller countries difficult to compare. The Dorling cartogram instead sizes each circle according to 2023 population, while its colour represents remittances as a percentage of GDP. This provides another perspective by highlighting population alongside remittance intensity, rather than allowing geographic land area to dominate the visual comparison.
 
-**Figure:** `figures/bonus_dorling_cartogram.svg`
+![Bonus: Dorling Cartogram](figures/bonus_dorling_cartogram.svg)
 
 ## Data Sources
 
