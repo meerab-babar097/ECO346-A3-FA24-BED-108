@@ -4,7 +4,7 @@ import geopandas as gpd
 import numpy as np
 import matplotlib.pyplot as plt
 
-from matplotlib.patches import Circle
+from matplotlib.patches import Circle, Patch
 from matplotlib.colors import Normalize
 from matplotlib.cm import ScalarMappable
 from matplotlib.lines import Line2D
@@ -207,37 +207,6 @@ colorbar.set_label(
     "Personal remittances received (% of GDP), 2023"
 )
 
-# 9. Population size legend.
-quantiles = np.quantile(pop, [0.25, 0.50, 0.75])
-
-legend_handles = []
-
-for population_value in quantiles:
-    marker_size = (
-        4 + 24 * np.sqrt(population_value / pop.max())
-    )
-
-    legend_handles.append(
-        Line2D(
-            [],
-            [],
-            marker="o",
-            linestyle="None",
-            color="grey",
-            markerfacecolor="lightgrey",
-            markeredgecolor="grey",
-            markersize=marker_size,
-            label=f"{population_value / 1_000_000:.1f} million"
-        )
-    )
-
-ax.legend(
-    handles=legend_handles,
-    title="Population (circle size)",
-    loc="lower left",
-    frameon=True
-)
-
 # Set viewing limits using the final circle positions.
 padding = max_radius * 2
 
@@ -249,6 +218,30 @@ ax.set_xlim(
 ax.set_ylim(
     positions[:, 1].min() - padding,
     positions[:, 1].max() + padding
+)
+
+# 9. Population legend: reference circles drawn at the same scale as the map.
+x_low, x_high = ax.get_xlim()
+y_low, y_high = ax.get_ylim()
+ax.set_ylim(y_low - max_radius * 5, y_high)
+y_ref = y_low - max_radius * 1.5
+x_cursor = x_low + max_radius
+
+ax.text(x_cursor - max_radius, y_ref + max_radius * 1.6,
+        "Population (circle area)", fontsize=9, ha="left")
+
+for value, label in [(10e6, "10 million"), (100e6, "100 million"), (1e9, "1 billion")]:
+    r = max_radius * np.sqrt(value / pop.max())
+    ax.add_patch(Circle((x_cursor + r, y_ref), radius=r,
+                        facecolor="lightgrey", edgecolor="grey", linewidth=0.8))
+    ax.text(x_cursor + r, y_ref - max_radius * 1.4, label, fontsize=8, ha="center")
+    x_cursor += 2 * r + max_radius * 6
+
+ax.legend(
+    handles=[Patch(facecolor="lightgrey", edgecolor="white",
+                   label="No remittances data (circle sized by population)")],
+    loc="lower right",
+    frameon=False
 )
 
 ax.set_aspect("equal")
