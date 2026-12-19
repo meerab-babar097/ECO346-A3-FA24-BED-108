@@ -47,7 +47,7 @@ All datasets are read directly from the instructor's GitHub repository. Every ma
 
 **Explanation:**
 
-ISO_A3 misses France and Norway because the map stores -99 in that column, while ISO_A3_EH holds their real codes, FRA and NOR. Recoding Kosovo from -99 to XKX recovers one more unit. Many units still have no value: 26 have no 2023 observation, 7 map units have no World Bank counterpart, and 47 World Bank economies are too small to have a map unit. Missing values do not mean zero remittances.
+ISO_A3 misses France and Norway because the map stores -99 in that column, while ISO_A3_EH holds their real codes, FRA and NOR. Recoding Kosovo from -99 to XKX recovers one more unit. Many units still have no value: 26 have no 2023 observation, 7 map units have no World Bank counterpart, and 47 World Bank economies have no separate map unit. Missing values do not mean zero remittances.
 
 ### 1.4 Focus country
 - Registration number FA24-BED-108 gives N = 108, so k = ((108 − 1) mod 217) + 1 = 108. Row 108 of `countries.csv` is **Lao PDR (LAO)**.
@@ -118,11 +118,10 @@ The choropleth gives the most visual weight to land area, so Russia, Canada and 
 
 ## How to Run
 
-Install the libraries once:
+Install the required libraries once:
 
-```bash
-python -m pip install pandas geopandas pyogrio matplotlib numpy
-```
+```powershell
+py -m pip install pandas geopandas pyogrio matplotlib numpy
 
 Then run the scripts from the repository's root directory:
 
