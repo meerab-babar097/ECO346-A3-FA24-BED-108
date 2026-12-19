@@ -2,6 +2,7 @@
 import pandas as pd
 import geopandas as gpd
 import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
 from matplotlib.colors import TwoSlopeNorm
 
 # ECO346 Assignment 3 - Question 3
@@ -166,6 +167,12 @@ map_change.plot(
         "shrink": 0.7
     },
     ax=ax
+)
+
+ax.legend(
+    handles=[Patch(facecolor="lightgrey", edgecolor="white", label="No data")],
+    loc="lower left",
+    frameon=False
 )
 
 ax.set_title(
