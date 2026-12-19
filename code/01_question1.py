@@ -2,6 +2,7 @@
 import pandas as pd
 import geopandas as gpd
 import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
 
 # --------------------------------------------------
 # ECO346 Assignment 3 - Question 1: Data Preparation
@@ -54,6 +55,12 @@ country_data = long_data.merge(
     how="left",
     validate="many_to_one"
 )
+
+# Check that the join to the metadata matched rows
+wb_codes_all = long_data["Country Code"].unique()
+matched_codes = pd.Index(wb_codes_all).isin(metadata["Country Code"]).sum()
+print("Codes in the World Bank file:", len(wb_codes_all),
+      "| found in the metadata file:", matched_codes)
 
 country_data = country_data[
     country_data["Region"].notna()
@@ -139,8 +146,19 @@ print(map_unmatched.to_string(index=False))
 print("\nWorld Bank countries without a matching map code:")
 print(wb_unmatched.to_string(index=False))
 
-# 5. Focus country: registration FA24-BED-108.
-focus_code = "LAO"
+print("\nSUMMARY OF ANTI-JOINS")
+print("Map units without a World Bank code:", len(map_unmatched))
+print("World Bank economies without a map unit:", len(wb_unmatched))
+print("Map units matched to a code but with no 2023 value:",
+      int((final_join["Country Code"].notna() & final_join["Remittances_GDP"].isna()).sum()))
+print("Map units with a 2023 value:", int(final_join["Remittances_GDP"].notna().sum()))
+
+# 5. Focus country: registration FA24-BED-108 -> N = 108.
+N = 108
+k = ((N - 1) % 217) + 1
+countries = pd.read_csv(BASE + "countries.csv")
+focus_code = countries.iloc[k - 1]["iso3"]
+print(f"N = {N}, k = {k}, focus country code = {focus_code}")
 
 focus = wb_2023[wb_2023["Country Code"] == focus_code]
 
@@ -157,10 +175,8 @@ else:
 
 focus_map = world[world[best_key] == focus_code]
 
-print("Has a map unit:", not focus_map.empty)
+print("Has a map unit after the join:", "Yes" if not focus_map.empty else "No")
 
-print("\nInitial investigation complete.")
-print("No recoding has been applied yet.")
 
 
 # 6. Create the Question 1 Equal Earth map.
@@ -197,6 +213,12 @@ map_2023.plot(
         "shrink": 0.65
     },
     ax=ax
+)
+
+ax.legend(
+    handles=[Patch(facecolor="lightgrey", edgecolor="white", label="No data")],
+    loc="lower left",
+    frameon=False
 )
 
 ax.set_title(
